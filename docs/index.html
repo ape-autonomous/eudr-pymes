@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Me afecta la EUDR? Comprobador gratis en español · Reglamento europeo de deforestación</title>
+<meta name="description" content="Comprueba gratis si tu producto entra en el Reglamento europeo de deforestación (EUDR), qué fecha te aplica (30/12/2026 o 30/06/2027), qué tienes que hacer y genera la geolocalización de tus parcelas en GeoJSON. En español, sin registro, nada sale de tu navegador.">
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--ink:#17231c;--mut:#56625a;--line:#dfe4dc;--pri:#1d6b45;--pri2:#e8f3ec;--warn:#9a5b00;--warn2:#fff5e3;--bad:#a12a2a;--bad2:#fdecec;--ok:#1d6b45}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#123d29;color:#fff;padding:28px 18px 24px}
+header .w,main,footer{max-width:960px;margin:0 auto}
+header h1{margin:0 0 6px;font-size:1.75rem;line-height:1.2}
+header p{margin:0;color:#cfe5d7;max-width:760px}
+.badges{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.badges span{background:#1f5a3d;border:1px solid #3c7d5b;border-radius:99px;padding:3px 10px;font-size:.85rem}
+main{padding:18px}
+nav.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+nav.tabs button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer;color:var(--ink)}
+nav.tabs button[aria-selected=true]{background:var(--pri);color:#fff;border-color:var(--pri)}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+section.card h2{margin:0 0 6px;font-size:1.3rem}
+.mut{color:var(--mut)}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input[type=text],input[type=number],select,textarea{width:100%;padding:10px 12px;border:1px solid #c9d1c6;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:140px;font-family:ui-monospace,Consolas,monospace;font-size:.9rem}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.btn{display:inline-block;background:var(--pri);color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;margin:12px 8px 0 0}
+.btn.sec{background:#fff;color:var(--pri);border:1px solid var(--pri)}
+.res{margin-top:14px}
+.item{border:1px solid var(--line);border-left:5px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;background:#fff}
+.item.in{border-left-color:var(--ok);background:var(--pri2)}
+.item.later{border-left-color:var(--warn);background:var(--warn2)}
+.item.out{border-left-color:#8a948c;background:#f3f4f2}
+.item .code{font-family:ui-monospace,Consolas,monospace;font-weight:700}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;border-radius:99px;padding:2px 9px;margin-left:6px;vertical-align:1px}
+.tag.in{background:var(--ok);color:#fff}.tag.later{background:var(--warn);color:#fff}.tag.out{background:#6c756e;color:#fff}
+.note{font-size:.9rem;color:var(--mut);margin-top:4px}
+.box{border-radius:10px;padding:14px 16px;margin:12px 0}
+.box.ok{background:var(--pri2);border:1px solid #b9dcc6}
+.box.warn{background:var(--warn2);border:1px solid #f0d29c}
+.box.bad{background:var(--bad2);border:1px solid #f1bcbc}
+.big{font-size:1.25rem;font-weight:700}
+ul.chk{padding-left:20px}ul.chk li{margin:5px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin-top:10px}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+th{background:#f0f3ef}
+td.e{color:var(--bad);font-weight:600}td.w{color:var(--warn);font-weight:600}td.o{color:var(--ok);font-weight:600}
+pre.out{white-space:pre-wrap;background:#0f1a14;color:#d7f0e0;padding:14px;border-radius:8px;font-size:.85rem;max-height:340px;overflow:auto}
+.cta{background:#123d29;color:#fff;border-radius:12px;padding:20px;margin:18px 0}
+.cta h3{margin:0 0 6px}.cta p{margin:6px 0;color:#d4e9dc}
+.cta .btn{background:#f2c14e;color:#1b1b1b}
+footer{padding:10px 18px 40px;font-size:.88rem;color:var(--mut)}
+footer a{color:var(--pri)}
+.hidden{display:none}
+kbd{background:#eef1ec;border:1px solid #cfd6cc;border-radius:4px;padding:0 5px;font-size:.85em}
+@media (max-width:600px){header h1{font-size:1.4rem}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>¿Me afecta la EUDR? Comprobador gratis en español</h1>
+<p>El Reglamento europeo de productos libres de deforestación (EUDR) se aplica el <strong>30 de diciembre de 2026</strong>. Comprueba en 2 minutos si tu producto entra, qué fecha te toca y qué tienes que tener preparado. Para importadores, fabricantes, distribuidores y exportadores de España y Latinoamérica.</p>
+<div class="badges"><span>Sin registro</span><span>Nada sale de tu navegador</span><span>Texto oficial verificado el 02/12/2026</span><span>Hecho con IA, revisado contra EUR-Lex</span></div>
+</div></header>
+<main>
+<div class="box warn" id="countdown"></div>
+<nav class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-t="t1">1 · ¿Mi producto entra?</button>
+<button role="tab" aria-selected="false" data-t="t2">2 · Mi papel y mi fecha</button>
+<button role="tab" aria-selected="false" data-t="t3">3 · Geolocalización (GeoJSON)</button>
+<button role="tab" aria-selected="false" data-t="t4">4 · Pedir datos al proveedor</button>
+</nav>
+
+<section class="card" id="t1">
+<h2>¿Mi producto entra en la EUDR?</h2>
+<p class="mut">Escribe el código arancelario (NC/HS, de 4 a 8 cifras, lo tienes en el DUA o en la factura de importación) o el nombre del producto: <em>chocolate</em>, <em>palets</em>, <em>muebles</em>, <em>neumáticos</em>, <em>jabón</em>, <em>café soluble</em>, <em>cuero</em>...</p>
+<label for="q">Código o producto</label>
+<input type="text" id="q" placeholder="Ej.: 1806 · 4415 · 0901 21 · muebles de madera" autocomplete="off">
+<div class="res" id="r1"></div>
+<p class="note">«ex» delante del código significa que solo entra <strong>una parte</strong> de ese código (por ejemplo, solo lo que es de madera, o solo lo elaborado con palma aceitera). Los productos usados o de segunda mano, los residuos y el embalaje que solo acompaña a otro producto quedan fuera en muchas partidas: lo verás indicado.</p>
+</section>
+
+<section class="card hidden" id="t2">
+<h2>Mi papel en la cadena y mi fecha</h2>
+<p class="mut">Las obligaciones dependen de lo que haces con el producto y del tamaño de tu empresa.</p>
+<label for="role">¿Qué haces con el producto?</label>
+<select id="role">
+<option value="op">Lo importo a la UE, o lo produzco en la UE (cultivo, crío, talo), y soy el primero en venderlo en el mercado europeo</option>
+<option value="exp">Lo exporto desde la UE a otro país</option>
+<option value="down">Compro en la UE un producto que ya trae declaración y fabrico otro producto con él (p. ej. chocolate con cacao ya importado)</option>
+<option value="trad">Lo compro y lo revendo dentro de la UE sin ser el primero en introducirlo (distribuidor, tienda)</option>
+<option value="non">Estoy fuera de la UE (p. ej. Latinoamérica) y vendo a clientes europeos</option>
+</select>
+<div class="row">
+<div><label for="emp">Personas empleadas</label><input type="number" id="emp" min="0" placeholder="Ej.: 12"></div>
+<div><label for="turn">Facturación anual (€)</label><input type="number" id="turn" min="0" placeholder="Ej.: 1800000"></div>
+<div><label for="bal">Total del balance (€)</label><input type="number" id="bal" min="0" placeholder="Ej.: 900000"></div>
+</div>
+<p class="note">Tamaño según la Directiva 2013/34/UE (umbrales actualizados por la Directiva Delegada (UE) 2023/2775): eres micro o pequeña si no superas <strong>dos de estos tres</strong> límites. Micro: 10 personas, 900.000 € de facturación, 450.000 € de balance. Pequeña: 50 personas, 10 M€, 5 M€. Mediana: 250 personas, 50 M€, 25 M€. Cuenta el tamaño que tenías a 31/12/2024.</p>
+<label><input type="checkbox" id="eutr"> Mi producto es de madera, papel o muebles de madera que ya estaban cubiertos por el antiguo Reglamento de la madera (EUTR, Reglamento (UE) 995/2010)</label>
+<label><input type="checkbox" id="prim"> Produzco yo mismo la materia prima (mi finca, mi explotación ganadera, mi monte) en un país clasificado de riesgo bajo</label>
+<button class="btn" id="go2">Ver qué me toca</button>
+<div class="res" id="r2"></div>
+</section>
+
+<section class="card hidden" id="t3">
+<h2>Geolocalización de parcelas → GeoJSON</h2>
+<p class="mut">La EUDR pide la ubicación de <strong>todas</strong> las parcelas donde se produjo la materia prima: latitud y longitud con <strong>al menos 6 decimales</strong>. Si la parcela tiene <strong>más de 4 hectáreas</strong> (salvo ganado bovino), hay que dar un <strong>polígono</strong> con el perímetro. Pega aquí tus parcelas, una por línea, y te digo qué falla y te genero el archivo.</p>
+<div class="row">
+<div><label for="comm">Materia prima</label><select id="comm"><option value="cocoa">Cacao</option><option value="coffee">Café</option><option value="palm">Palma aceitera</option><option value="rubber">Caucho</option><option value="soy">Soja</option><option value="wood">Madera</option><option value="cattle">Ganado bovino (establecimientos)</option></select></div>
+<div><label for="country">País de producción (código ISO de 2 letras)</label><input type="text" id="country" maxlength="2" placeholder="Ej.: CO, PE, EC, CR, ES"></div>
+</div>
+<label for="geo">Parcelas</label>
+<textarea id="geo" spellcheck="false">Finca La Esperanza; 1.214567; -77.281234; 2.5
+Lote Norte; 1.220011 -77.290012, 1.220011 -77.286001, 1.216504 -77.286001, 1.216504 -77.290012</textarea>
+<p class="note">Formato de punto: <kbd>nombre; latitud; longitud; hectáreas</kbd>. Formato de polígono: <kbd>nombre; lat lon, lat lon, lat lon, ...</kbd> (mínimo 3 vértices; el decimal con punto). También puedes pegar 4 columnas copiadas de Excel (nombre, latitud, longitud, hectáreas).</p>
+<button class="btn" id="go3">Comprobar parcelas</button>
+<button class="btn sec hidden" id="dl3">Descargar GeoJSON</button>
+<button class="btn sec hidden" id="dl3c">Descargar CSV de control</button>
+<div class="res" id="r3"></div>
+<p class="note">El archivo sigue el estándar GeoJSON (RFC 7946): coordenadas WGS84 en orden <em>longitud, latitud</em>. Antes de subirlo al sistema de información de la UE (TRACES), comprueba allí los requisitos técnicos vigentes (tamaño máximo, propiedades admitidas): esta herramienta no está conectada a él.</p>
+</section>
+
+<section class="card hidden" id="t4">
+<h2>Mensaje para pedir los datos a tu proveedor</h2>
+<p class="mut">Si importas, tu proveedor de fuera de la UE tiene que darte los datos del artículo 9 del Reglamento. Genera el mensaje en su idioma y envíalo tú.</p>
+<div class="row">
+<div><label for="m_me">Tu empresa</label><input type="text" id="m_me" placeholder="Ej.: Tostadores del Norte, S.L."></div>
+<div><label for="m_prod">Producto que le compras</label><input type="text" id="m_prod" placeholder="Ej.: café verde arábica, lote 2027"></div>
+<div><label for="m_lang">Idioma</label><select id="m_lang"><option value="es">Español</option><option value="en">English</option><option value="pt">Português</option></select></div>
+</div>
+<button class="btn" id="go4">Generar mensaje</button>
+<button class="btn sec hidden" id="cp4">Copiar</button>
+<pre class="out hidden" id="r4"></pre>
+</section>
+
+<div class="cta" id="cta">
+<h3 id="kit_t">Kit EUDR para pymes: plantillas listas para usar (en preparación)</h3>
+<p>Excel de recogida de datos por lote y proveedor, registro de diligencia debida y de evaluación del riesgo, cartas a proveedores en español, inglés y portugués, y una lista de control de los 30 días. Para tenerlo todo ordenado antes del 30/12/2026.</p>
+<a class="btn" id="kit" href="https://conchamiguel.gumroad.com" target="_blank" rel="noopener">Ir a la tienda</a>
+</div>
+
+<section class="card">
+<h2>Lo esencial en 6 puntos</h2>
+<ul class="chk">
+<li><strong>Qué productos:</strong> ganado bovino, cacao, café, palma aceitera, caucho, soja y madera, y los productos del anexo I que se hacen con ellos (chocolate, muebles, papel, palets, neumáticos nuevos, jabón de palma...).</li>
+<li><strong>Qué exige:</strong> que el producto esté <em>libre de deforestación</em> (la tierra no se deforestó después del 31/12/2020), que se produjera cumpliendo la ley del país de origen y que esté amparado por una declaración de diligencia debida o una declaración simplificada (art. 3).</li>
+<li><strong>Cuándo:</strong> desde el 30/12/2026. Los operadores que eran micro o pequeñas empresas a 31/12/2024 tienen hasta el 30/06/2027, salvo los productos de madera que ya estaban en el antiguo Reglamento de la madera (art. 38, según el Reglamento (UE) 2025/2650).</li>
+<li><strong>Cambios de 2026:</strong> el Reglamento Delegado (UE) 2026/2102, en vigor desde el 18/09/2026, sacó el cuero bovino, las correas transportadoras, las demás manufacturas de caucho vulcanizado, los neumáticos recauchutados (salvo bandas de rodadura) y la soja para siembra, y añade desde el 30/12/2027 el café soluble, las lenguas de bovino congeladas y varios derivados de la palma. Los libros e impresos (capítulo 49) salieron con el Reglamento (UE) 2025/2650.</li>
+<li><strong>Geolocalización:</strong> al menos 6 decimales; polígono si la parcela supera 4 hectáreas (salvo ganado bovino). Los micro o pequeños operadores primarios pueden dar la dirección postal (art. 4 bis.5).</li>
+<li><strong>Sanciones:</strong> los Estados fijan las multas, pero el máximo para empresas debe ser como mínimo el 4 % de su facturación anual en la UE, además de confiscación de productos e ingresos y exclusión temporal de contratos públicos (art. 25).</li>
+</ul>
+</section>
+</main>
+<footer>
+<p><strong>Fuentes oficiales (consultadas el 02/12/2026):</strong>
+<a href="https://eur-lex.europa.eu/eli/reg/2023/1115/oj/spa" target="_blank" rel="noopener">Reglamento (UE) 2023/1115</a> ·
+<a href="https://eur-lex.europa.eu/eli/reg/2025/2650/oj/spa" target="_blank" rel="noopener">Reglamento (UE) 2025/2650</a> ·
+<a href="https://eur-lex.europa.eu/eli/reg_del/2026/2102/oj/spa" target="_blank" rel="noopener">Reglamento Delegado (UE) 2026/2102</a> ·
+<a href="https://eur-lex.europa.eu/eli/dir_del/2023/2775/oj/spa" target="_blank" rel="noopener">Directiva Delegada (UE) 2023/2775</a> ·
+<a href="https://environment.ec.europa.eu/news/commission-updates-product-scope-and-tools-support-eudr-2026-07-13_en" target="_blank" rel="noopener">Comisión Europea, 13/07/2026</a></p>
+<p>Herramienta informativa y orientativa: <strong>no es asesoramiento jurídico</strong> ni sustituye la lectura del Reglamento, la guía oficial de la Comisión o a tu asesor. La clasificación arancelaria exacta de tu producto la decide tu agente de aduanas. Hecha con ayuda de herramientas de IA y revisada contra el texto publicado en EUR-Lex. Todo se calcula en tu navegador: no se envía ni se guarda ningún dato.</p>
+</footer>
+
+<script>
+'use strict';
+const VERIFIED='02/12/2026';
+// Anexo I del Reglamento (UE) 2023/1115 tal como queda tras el Reglamento (UE) 2025/2650 y el Reglamento Delegado (UE) 2026/2102.
+// s: 'in' = aplicable desde 30/12/2026 · 'later' = desde 30/12/2027 · 'out' = eliminado
+const U='Excepto productos usados y de segunda mano.';
+const R='Excepto residuos (art. 3.1 de la Directiva 2008/98/CE).';
+const E='Excepto el embalaje y los envases que solo sirven para sostener, proteger o transportar otro producto y van con él.';
+const MED='No incluye lo destinado a fabricar medicamentos de uso humano o veterinario.';
+const PAL='Solo si está elaborado o sintetizado con palma aceitera (Elaeis spp.).';
+const A=[
+['Bovino','0102','ex 0102','Bovinos vivos','in','Solo bovinos del género Bos; no búfalo ni bisonte.','vacas terneros ganado vivo'],
+['Bovino','0201','ex 0201','Carne de bovino, fresca o refrigerada','in','','carne vacuno ternera res'],
+['Bovino','0202','ex 0202','Carne de bovino, congelada','in','','carne vacuno congelada'],
+['Bovino','020610','ex 0206 10','Despojos comestibles de bovino, frescos o refrigerados','in','','despojos casqueria'],
+['Bovino','02062100','ex 0206 21 00','Lenguas de bovino congeladas','later','',' lengua'],
+['Bovino','020622','ex 0206 22','Hígados comestibles de bovino, congelados','in','','higado'],
+['Bovino','020629','ex 0206 29','Despojos comestibles de bovino (excepto lenguas e hígados), congelados','in','','despojos'],
+['Bovino','160250','ex 1602 50','Preparaciones y conservas de carne o despojos de bovino','in','','conservas carne embutido hamburguesa cecina'],
+['Cacao','1801','1801','Cacao en grano, entero o partido, crudo o tostado','in','','cacao grano'],
+['Cacao','1802','1802','Cáscara, películas y demás desechos de cacao','in',R,'cascara cacao'],
+['Cacao','1803','1803','Pasta de cacao, incluso desgrasada','in','','pasta cacao licor'],
+['Cacao','1804','1804','Manteca, grasa y aceite de cacao','in','','manteca cacao'],
+['Cacao','1805','1805','Cacao en polvo sin azucarar','in','','cacao polvo'],
+['Cacao','1806','1806','Chocolate y demás preparaciones que contengan cacao','in','','chocolate bombones cacao azucarado cacao soluble turron de chocolate'],
+['Café','0901','0901','Café, incluso tostado o descafeinado; cáscara y cascarilla; sucedáneos que contengan café','in','','cafe verde tostado descafeinado molido capsulas'],
+['Café','21011100','2101 11 00','Extractos, esencias y concentrados de café','later','','cafe soluble instantaneo extracto'],
+['Palma','12071000','ex 1207 10 00','Nueces y almendras de palma','in','','palmiste'],
+['Palma','1511','ex 1511','Aceite de palma y sus fracciones, sin modificar químicamente','in',R,'aceite palma'],
+['Palma','151321','ex 1513 21','Aceites en bruto de palmiste o babasú y sus fracciones','in',R+' Solo palma aceitera: no el aceite de babasú.','palmiste'],
+['Palma','151329','ex 1513 29','Aceites de palmiste o babasú y sus fracciones (excepto en bruto)','in',R+' Solo palma aceitera: no el aceite de babasú.','palmiste'],
+['Palma','151620','ex 1516 20','Aceites de palma o palmiste hidrogenados, interesterificados...','later',MED,'grasa vegetal hidrogenada margarina'],
+['Palma','151800','ex 1518 00','Aceites de palma modificados químicamente; mezclas no alimenticias con palma','later',R,''],
+['Palma','152000','ex 1520 00','Glicerol en bruto, aguas y lejías glicerinosas de palma','later','','glicerina'],
+['Palma','23066000','ex 2306 60 00','Tortas y residuos de la extracción de aceite de palma','in','','torta palmiste pienso'],
+['Palma','290516','ex 2905 16','Octanol y sus isómeros','later',PAL,''],
+['Palma','29051700','ex 2905 17 00','Alcoholes laurílico, cetílico y estearílico','later',PAL+' '+MED,'alcohol cetilico cosmetica'],
+['Palma','29051900','ex 2905 19 00','Los demás monoalcoholes saturados','later',PAL,''],
+['Palma','290545','ex 2905 45','Glicerol de pureza igual o superior al 95 %','in',PAL+' '+MED,'glicerina glicerol'],
+['Palma','291539','ex 2915 39','Ésteres del ácido acético (con excepciones)','later',PAL,''],
+['Palma','291570','ex 2915 70','Ácido palmítico, ácido esteárico, sus sales y ésteres','in',PAL+' '+MED,'estearico palmitico'],
+['Palma','291590','ex 2915 90','Otros ácidos monocarboxílicos acíclicos saturados y derivados','in',PAL+' '+MED,''],
+['Palma','291615','ex 2916 15','Ácidos oleico, linoleico, linolénico, sus sales y ésteres','later',PAL,'oleico'],
+['Palma','29161910','ex 2916 19 10','Ácidos undecenoicos, sus sales y ésteres','later',PAL,''],
+['Palma','292119','ex 2921 19','Otras monoaminas acíclicas y derivados','later',PAL+' '+MED,''],
+['Palma','29239000','ex 2923 90 00','Sales e hidróxidos de amonio cuaternario (con excepciones)','later',PAL+' '+MED,''],
+['Palma','29241900','ex 2924 19 00','Amidas acíclicas y carbamatos (con excepciones)','later',PAL+' '+MED,''],
+['Palma','34011100','ex 3401 11 00','Jabón de tocador en barras o piezas','later',PAL+' '+MED,'jabon pastilla'],
+['Palma','340120','ex 3401 20','Jabón en otras formas','later',PAL,'jabon liquido escamas'],
+['Palma','38231100','ex 3823 11 00','Ácido esteárico industrial','in',PAL+' '+MED,'estearina'],
+['Palma','38231200','ex 3823 12 00','Ácido oleico industrial','in',PAL+' '+MED,''],
+['Palma','382319','ex 3823 19','Otros ácidos grasos monocarboxílicos industriales; aceites ácidos del refinado','in',PAL+' '+R,''],
+['Palma','38237000','ex 3823 70 00','Alcoholes grasos industriales','in',PAL,''],
+['Palma','382499','ex 3824 99','Otros productos químicos y preparaciones que contengan palma aceitera','later',MED,''],
+['Palma','390729','ex 3907 29','Otros poliéteres en formas primarias elaborados con palma aceitera','later',MED,''],
+['Caucho','4001','ex 4001','Caucho natural en formas primarias, placas, hojas o tiras','in','Solo caucho de Hevea brasiliensis; no caucho sintético.','latex caucho natural'],
+['Caucho','4005','ex 4005','Caucho mezclado sin vulcanizar, en formas primarias, placas, hojas o tiras','in','',''],
+['Caucho','4006','ex 4006','Otras formas y artículos de caucho sin vulcanizar','in','',''],
+['Caucho','4007','ex 4007','Hilos y cuerdas de caucho vulcanizado','in','','gomas elasticas'],
+['Caucho','4008','ex 4008','Placas, hojas, bandas, varillas y perfiles de caucho vulcanizado sin endurecer','in',U,''],
+['Caucho','4011','ex 4011','Neumáticos nuevos de caucho','in','','neumaticos ruedas llantas cubiertas'],
+['Caucho','40129030','ex 4012 90 30','Bandas de rodadura para neumáticos','in','','recauchutado'],
+['Caucho','4013','ex 4013','Cámaras de caucho para neumáticos','in','','camaras bicicleta'],
+['Caucho','4015','ex 4015','Prendas y complementos de vestir de caucho vulcanizado (incl. guantes)','in',U,'guantes latex'],
+['Caucho','4017','ex 4017','Caucho endurecido (ebonita) y sus manufacturas','in',R+' '+U,'ebonita'],
+['Soja','12019000','1201 90 00','Habas de soja, incluso quebrantadas (excepto para siembra)','in','','soja grano'],
+['Soja','120810','1208 10','Harina y sémola de soja','in','','harina soja'],
+['Soja','1507','1507','Aceite de soja y sus fracciones','in','','aceite soja'],
+['Soja','2304','2304','Tortas y residuos de la extracción del aceite de soja','in','','harina soja pienso torta'],
+['Madera','4401','ex 4401','Leña; madera en plaquitas o partículas; serrín; pellets y briquetas','in',R+' '+E,'lena pellets serrin astillas biomasa'],
+['Madera','4402','ex 4402','Carbón vegetal','in','','carbon vegetal barbacoa'],
+['Madera','4403','ex 4403','Madera en bruto','in',U,'troncos rollizos'],
+['Madera','4404','ex 4404','Flejes, rodrigones, estacas y madera simplemente desbastada','in',U,'estacas'],
+['Madera','4405','ex 4405','Lana de madera; harina de madera','in',E,'viruta'],
+['Madera','4406','ex 4406','Traviesas de madera','in',U,'traviesas'],
+['Madera','4407','ex 4407','Madera aserrada de más de 6 mm','in',U,'tablones tablas madera aserrada'],
+['Madera','4408','ex 4408','Hojas para chapado y contrachapado (6 mm o menos)','in','','chapa'],
+['Madera','4409','ex 4409','Madera perfilada (incl. tablillas y frisos para parqué sin ensamblar)','in',U,'tarima friso parquet'],
+['Madera','4410','ex 4410','Tableros de partículas y OSB','in',U,'aglomerado osb'],
+['Madera','4411','ex 4411','Tableros de fibra (MDF, HDF)','in',U,'mdf dm tablero fibra'],
+['Madera','4412','ex 4412','Madera contrachapada y estratificada','in',U,'contrachapado'],
+['Madera','4413','ex 4413','Madera densificada','in',U,''],
+['Madera','4414','ex 4414','Marcos de madera para cuadros, fotos, espejos','in',U,'marcos'],
+['Madera','4415','ex 4415','Cajas, cajones, palets, bobinas y envases de madera','in',U+' '+E+' Los envases claramente reutilizables también quedan fuera desde que se usan para sostener, proteger o transportar otro producto.','palets pales cajas madera embalaje'],
+['Madera','4416','ex 4416','Barriles, cubas y tonelería de madera','in',U+' '+E,'barricas toneles'],
+['Madera','4417','ex 4417','Herramientas, mangos y hormas de madera','in',U,'mangos'],
+['Madera','4418','ex 4418','Carpintería de madera para construcción (puertas, ventanas, parqué ensamblado)','in',U,'puertas ventanas carpinteria tarima'],
+['Madera','4419','ex 4419','Artículos de mesa o de cocina de madera','in',U,'tablas cortar cucharas cocina'],
+['Madera','4420','ex 4420','Marquetería, estuches y objetos de adorno de madera','in',U,'decoracion figuras'],
+['Madera','4421','ex 4421','Las demás manufacturas de madera','in',U,'perchas palillos'],
+['Madera','47','ex 47','Pasta de madera','in',U+' Excepto lo valorizado (desperdicios) y lo derivado de ello. No el bambú.','celulosa pulpa'],
+['Madera','48','ex 48','Papel y cartón y sus manufacturas','in',R+' '+U+' '+E+' Excepto material reciclado, el bambú, la correspondencia y el material comercial o informativo que solo acompaña a otro producto o se da gratis.','papel carton cajas carton papel higienico'],
+['Madera','94013100','ex 9401 31 00','Asientos giratorios de altura ajustable, de madera','in',U,'sillas oficina'],
+['Madera','94014100','ex 9401 41 00','Asientos transformables en cama, de madera','in',U,'sofa cama'],
+['Madera','94016100','ex 9401 61 00','Asientos con armazón de madera, con relleno','in',U,'sillones sofas tapizados'],
+['Madera','94016900','ex 9401 69 00','Asientos con armazón de madera, sin relleno','in',U,'sillas madera'],
+['Madera','94018000','ex 9401 80 00','Los demás asientos, de madera','in',U,'sillas'],
+['Madera','94019190','ex 9401 91 90','Partes de asientos, de madera','in',U,''],
+['Madera','940330','ex 9403 30','Muebles de madera para oficina','in',U,'muebles mesas armarios estanterias'],
+['Madera','940340','ex 9403 40','Muebles de madera para cocina','in',U,'muebles cocina'],
+['Madera','940350','ex 9403 50','Muebles de madera para dormitorio','in',U,'camas muebles dormitorio'],
+['Madera','940360','ex 9403 60','Los demás muebles de madera','in',U,'muebles mesas'],
+['Madera','940391','ex 9403 91','Partes de muebles, de madera','in',U,''],
+['Madera','94061000','ex 9406 10 00','Construcciones prefabricadas de madera','in',U,'casas prefabricadas madera'],
+// Eliminados
+['Bovino','4101','ex 4101','Cueros y pieles de bovino en bruto','out','Eliminado por el Reglamento Delegado (UE) 2026/2102.','cuero pieles'],
+['Bovino','4104','ex 4104','Cueros y pieles de bovino curtidos o crust','out','Eliminado por el Reglamento Delegado (UE) 2026/2102.','cuero curtido'],
+['Bovino','4107','ex 4107','Cueros de bovino preparados después del curtido','out','Eliminado por el Reglamento Delegado (UE) 2026/2102.','cuero piel'],
+['Caucho','4010','ex 4010','Correas transportadoras o de transmisión de caucho vulcanizado','out','Eliminado por el Reglamento Delegado (UE) 2026/2102.','correas'],
+['Caucho','4016','ex 4016','Las demás manufacturas de caucho vulcanizado sin endurecer','out','Eliminado por el Reglamento Delegado (UE) 2026/2102.',''],
+['Caucho','4012','ex 4012 (salvo 4012 90 30)','Neumáticos recauchutados o usados, bandajes y protectores','out','Eliminado por el Reglamento Delegado (UE) 2026/2102. Solo siguen dentro las bandas de rodadura (4012 90 30).','recauchutados usados'],
+['Soja','120110','1201 10','Habas de soja para siembra','out','Eliminado por el Reglamento Delegado (UE) 2026/2102.','semilla'],
+['Madera','49','ex 49','Libros, periódicos, impresos y otros productos de la industria gráfica','out','Eliminado por el Reglamento (UE) 2025/2650.','libros revistas periodicos folletos catalogos'],
+['Madera','9401','ex 9401 (resto)','Otros asientos y sus partes de madera (p. ej. de aviones o vehículos)','out','Desde el Reglamento Delegado (UE) 2026/2102 solo entran las subpartidas de 9401 que aparecen como dentro.','asientos coche avion']
+];
+const MAT={Bovino:'Ganado bovino',Cacao:'Cacao','Café':'Café',Palma:'Palma aceitera',Caucho:'Caucho',Soja:'Soja',Madera:'Madera'};
+const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function lookup(q){
+  const d=q.replace(/[\s.\-]/g,'');
+  if(/^\d{2,10}$/.test(d)){
+    const hits=A.filter(a=>d.startsWith(a[1])||a[1].startsWith(d));
+    // si coincide un código de 'in' más específico y un 'out' genérico, ambos se muestran
+    return {mode:'code',d,hits};
+  }
+  const words=norm(q).split(/\s+/).filter(w=>w.length>2);
+  if(!words.length) return {mode:'none',hits:[]};
+  const hits=A.filter(a=>{const h=norm(a[3]+' '+a[6]+' '+a[0]+' '+(MAT[a[0]]||''));return words.every(w=>h.includes(w)||h.includes(w.replace(/s$/,'')));});
+  return {mode:'text',hits};
+}
+function render1(){
+  const q=document.getElementById('q').value.trim(), r=document.getElementById('r1');
+  if(!q){r.innerHTML='';return;}
+  const {mode,d,hits}=lookup(q);
+  if(mode==='none'){r.innerHTML='';return;}
+  if(!hits.length){
+    r.innerHTML=mode==='code'
+      ?'<div class="box ok"><div class="big">El código '+esc(q)+' no aparece en el anexo I</div><p>Con la lista vigente a '+VERIFIED+', ese código no está entre los productos de la EUDR. Comprueba que el código es el correcto con tu agente de aduanas: si tu producto lleva cacao, café, palma, caucho, soja, madera o bovino pero se clasifica en otro código, no entra.</p></div>'
+      :'<div class="box warn">No encuentro ese producto por el nombre. Prueba con el código arancelario (4 cifras como mínimo) o con otra palabra.</div>';
+    return;
+  }
+  const order={in:0,later:1,out:2};
+  hits.sort((a,b)=>order[a[4]]-order[b[4]]||a[1].localeCompare(b[1]));
+  let head='';
+  if(mode==='code'){
+    const ins=hits.filter(h=>h[4]!=='out');
+    const exact=hits.filter(h=>d.startsWith(h[1]));
+    if(exact.length&&exact.every(h=>h[4]==='out')&&!ins.length)
+      head='<div class="box ok"><div class="big">Ese código salió de la EUDR</div></div>';
+    else if(ins.length) head='<div class="box warn"><div class="big">Tu código coincide con productos de la EUDR</div><p>Revisa abajo la partida exacta, la fecha y las excepciones.</p></div>';
+  }
+  r.innerHTML=head+hits.slice(0,40).map(h=>{
+    const lab={in:'Dentro · desde 30/12/2026',later:'Dentro · desde 30/12/2027',out:'Fuera'}[h[4]];
+    return '<div class="item '+h[4]+'"><span class="code">'+esc(h[2])+'</span> · '+esc(h[3])+'<span class="tag '+h[4]+'">'+lab+'</span><div class="note">Materia prima: '+esc(MAT[h[0]])+(h[5]?' · '+esc(h[5]):'')+'</div></div>';
+  }).join('')+(hits.length>40?'<p class="note">Y '+(hits.length-40)+' más. Afina la búsqueda.</p>':'');
+}
+document.getElementById('q').addEventListener('input',render1);
+
+// Tabs
+document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  ['t1','t2','t3','t4'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.t));
+}));
+
+// Cuenta atrás
+(function(){
+  const now=new Date(), t=new Date(2026,11,30), days=Math.ceil((t-now)/864e5);
+  const el=document.getElementById('countdown');
+  el.innerHTML=days>0?'<strong>Quedan '+days+' días</strong> para el 30/12/2026, fecha en la que la EUDR empieza a aplicarse a los operadores medianos y grandes y a toda la madera que ya estaba en el antiguo Reglamento de la madera.':'<strong>La EUDR ya se aplica</strong> desde el 30/12/2026 a operadores medianos y grandes. Las micro y pequeñas empresas operadoras: desde el 30/06/2027.';
+})();
+
+// Paso 2
+function size(emp,turn,bal){
+  const n=[emp,turn,bal];
+  const fits=(lim)=>n.filter((v,i)=>v!==null&&v<=lim[i]).length>=2;
+  if(n.filter(v=>v!==null).length<2) return null;
+  if(fits([10,900000,450000])) return 'micro';
+  if(fits([50,10000000,5000000])) return 'pequeña';
+  if(fits([250,50000000,25000000])) return 'mediana';
+  return 'grande';
+}
+const val=id=>{const v=document.getElementById(id).value;return v===''?null:Number(v);};
+document.getElementById('go2').addEventListener('click',()=>{
+  const role=document.getElementById('role').value, s=size(val('emp'),val('turn'),val('bal'));
+  const eutr=document.getElementById('eutr').checked, prim=document.getElementById('prim').checked;
+  const r=document.getElementById('r2');
+  if(!s&&role!=='non'){r.innerHTML='<div class="box warn">Rellena al menos dos de los tres datos de tamaño (personas, facturación, balance).</div>';return;}
+  const small=s==='micro'||s==='pequeña';
+  let h='';
+  const sz=s?'<p>Tamaño según tus datos: <strong>'+{micro:'microempresa','pequeña':'pequeña empresa',mediana:'mediana empresa',grande:'gran empresa'}[s]+'</strong>.</p>':'';
+  if(role==='op'||role==='exp'){
+    const late=small&&!eutr;
+    h+='<div class="box '+(late?'warn':'bad')+'"><div class="big">Eres <em>operador</em>. Tu fecha: '+(late?'30/06/2027':'30/12/2026')+'</div>'+sz+
+      (small&&eutr?'<p>Aunque seas micro o pequeña, la madera que ya estaba en el antiguo Reglamento de la madera mantiene el 30/12/2026.</p>':'')+
+      (late?'<p>El aplazamiento al 30/06/2027 es para operadores que eran micro o pequeñas empresas a 31/12/2024 (art. 38.3).</p>':'')+'</div>';
+    if(small&&prim){
+      h+='<div class="box ok"><strong>Puedes usar el régimen simplificado</strong> de micro o pequeño operador primario (art. 4 bis), si tu país está clasificado de riesgo bajo por la Comisión:<ul class="chk">'+
+        '<li>Una declaración simplificada <strong>única</strong> en el sistema de información de la UE antes de vender o exportar: nombre, dirección, EORI si importas o exportas, código arancelario, cantidad anual estimada, país y geolocalización <em>o dirección postal</em> de tus parcelas o de tu explotación (anexo III).</li>'+
+        '<li>Te asignan un identificador de declaración: no vendas ni exportes hasta tenerlo.</li>'+
+        '<li>Si tus datos ya están en un registro oficial de la UE o de tu país con toda esa información, puede que no tengas que presentarla (art. 4 bis.4).</li></ul></div>';
+    } else {
+      h+='<div class="box ok"><strong>Lo que tienes que hacer antes de vender o exportar (arts. 4, 8 a 12):</strong><ul class="chk">'+
+        '<li><strong>Recoger la información del art. 9</strong> por producto: descripción y nombre comercial (y especie, si es madera), cantidad, país de producción, <strong>geolocalización de todas las parcelas</strong> y fecha de producción, proveedores y clientes, y pruebas de que está libre de deforestación y de que se produjo legalmente.</li>'+
+        '<li><strong>Evaluar el riesgo</strong> (art. 10): país, bosques, pueblos indígenas, complejidad de la cadena...</li>'+
+        '<li><strong>Reducir el riesgo</strong> si no es nulo o despreciable (art. 11): pedir más documentos, auditorías, cambiar de proveedor.</li>'+
+        '<li><strong>Presentar la declaración de diligencia debida</strong> en el sistema de información de la UE antes de introducir el producto o exportarlo, y pasar el número de referencia a tus clientes (art. 4.7).</li>'+
+        '<li><strong>Guardar todo 5 años.</strong></li></ul></div>';
+    }
+  } else if(role==='down'||role==='trad'){
+    const name=role==='down'?'operador posterior':'comerciante';
+    h+='<div class="box bad"><div class="big">Eres <em>'+name+'</em>.</div>'+sz+'<p>No haces la diligencia debida completa: esa la hace quien introdujo el producto en la UE. Tus obligaciones son de trazabilidad (art. 5, según el Reglamento (UE) 2025/2650).</p><p class="note">El aplazamiento al 30/06/2027 del art. 38.3 se refiere a los <em>operadores</em> micro y pequeños. Para operadores posteriores y comerciantes el texto no recoge ese aplazamiento: cuenta con el 30/12/2026 y confírmalo con la guía oficial de la Comisión.</p></div>';
+    h+='<div class="box ok"><strong>Lo que tienes que hacer:</strong><ul class="chk">'+
+      '<li>Solo vender lo que tenga la información exigida (art. 5.1).</li>'+
+      '<li>Guardar de cada proveedor: nombre, dirección postal, email y web, y, si tu proveedor es el operador, <strong>los números de referencia de las declaraciones de diligencia debida</strong> o los identificadores de declaración (art. 5.3).</li>'+
+      '<li>Guardar los mismos datos de tus clientes empresas (art. 5.3 b).</li>'+
+      '<li>Conservarlo <strong>5 años</strong> y dárselo a la autoridad si lo pide (art. 5.4).</li>'+
+      '<li>Avisar a la autoridad y a tus clientes si te enteras de que un producto puede no cumplir (art. 5.5).</li>'+
+      (small?'':'<li><strong>Como no eres pyme:</strong> registrarte en el sistema de información de la UE antes de vender (art. 5.2) y, si hay preocupaciones fundadas, verificar la diligencia debida antes de vender (art. 5.6).</li>')+
+      '</ul></div>';
+  } else {
+    h+='<div class="box warn"><div class="big">No tienes obligaciones directas, pero tu cliente europeo sí</div><p>El importador europeo es el <em>operador</em> y no puede comprarte sin los datos del art. 9. En la práctica, si no se los das, pierdes la venta.</p></div>';
+    h+='<div class="box ok"><strong>Lo que te van a pedir (ten lo preparado):</strong><ul class="chk">'+
+      '<li><strong>Geolocalización de todas las parcelas</strong> de donde sale el lote: puntos con 6 decimales, o polígono si la parcela tiene más de 4 ha (pestaña 3 de esta herramienta).</li>'+
+      '<li>Fecha o periodo de producción o cosecha de cada lote.</li>'+
+      '<li>Pruebas de que la tierra no se deforestó después del 31/12/2020 (por ejemplo, imágenes de satélite o certificaciones que lo cubran).</li>'+
+      '<li>Pruebas de producción legal en tu país: derechos de uso de la tierra, permisos ambientales, laborales y fiscales.</li>'+
+      '<li>Trazabilidad lote por lote, sin mezclar producto que no la tenga.</li></ul></div>';
+  }
+  h+='<p class="note">Sanciones: los Estados fijan las multas; para empresas, el máximo debe ser como mínimo el 4 % de su facturación anual en la UE (art. 25). Esta herramienta es orientativa: no es asesoramiento jurídico.</p>';
+  r.innerHTML=h;
+});
+
+// Paso 3: geolocalización
+let lastGeo=null;
+function dec(s){const m=String(s).split('.');return m[1]?m[1].length:0;}
+function areaHa(ring){ // ring [[lon,lat],...] cerrado; área esférica
+  const R=6378137, rad=Math.PI/180; let s=0;
+  for(let i=0;i<ring.length-1;i++){const [x1,y1]=ring[i],[x2,y2]=ring[i+1];s+=(x2-x1)*rad*(2+Math.sin(y1*rad)+Math.sin(y2*rad));}
+  return Math.abs(s*R*R/2)/10000;
+}
+function parseGeo(text){
+  const out=[];
+  text.split(/\r?\n/).forEach((line,i)=>{
+    const L=line.trim(); if(!L) return;
+    let parts=L.includes('\t')?L.split('\t'):L.split(';');
+    parts=parts.map(p=>p.trim());
+    const name=parts[0]||('Parcela '+(i+1));
+    const rest=parts.slice(1);
+    const rec={line:i+1,name,errs:[],warns:[]};
+    if(rest.length===1&&rest[0].includes(',')&&/\d\s+-?\d/.test(rest[0])){
+      const pts=rest[0].split(',').map(p=>p.trim().split(/\s+/));
+      rec.type='polygon'; rec.raw=pts;
+      const ring=[];
+      pts.forEach((p,k)=>{
+        if(p.length!==2||isNaN(+p[0])||isNaN(+p[1])){rec.errs.push('Vértice '+(k+1)+' mal escrito (usa "lat lon" con punto decimal).');return;}
+        const lat=+p[0],lon=+p[1];
+        if(Math.abs(lat)>90||Math.abs(lon)>180) rec.errs.push('Vértice '+(k+1)+' fuera de rango.');
+        if(dec(p[0])<6||dec(p[1])<6) rec.warns.push('Vértice '+(k+1)+': menos de 6 decimales.');
+        ring.push([lon,lat]);
+      });
+      if(ring.length&&(ring[0][0]!==ring[ring.length-1][0]||ring[0][1]!==ring[ring.length-1][1])) ring.push(ring[0].slice());
+      const distinct=new Set(ring.map(c=>c.join(','))).size;
+      if(distinct<3) rec.errs.push('Un polígono necesita al menos 3 vértices distintos.');
+      // RFC 7946: anillo exterior en sentido antihorario
+      let sg=0; for(let k=0;k<ring.length-1;k++) sg+=(ring[k+1][0]-ring[k][0])*(ring[k+1][1]+ring[k][1]);
+      if(sg>0) ring.reverse();
+      rec.ring=ring; rec.ha=rec.errs.length?null:areaHa(ring);
+    } else {
+      rec.type='point';
+      const f=rest.map(x=>x.replace(',', '.'));
+      const lat=+f[0], lon=+f[1], ha=f[2]!==undefined&&f[2]!==''?+f[2]:null;
+      if(f.length<2||isNaN(lat)||isNaN(lon)) rec.errs.push('Faltan latitud y longitud o no son números.');
+      else{
+        if(Math.abs(lat)>90) rec.errs.push('Latitud fuera de rango (¿has puesto la longitud primero?).');
+        if(Math.abs(lon)>180) rec.errs.push('Longitud fuera de rango.');
+        if(dec(f[0])<6||dec(f[1])<6) rec.errs.push('Menos de 6 decimales: la EUDR exige al menos 6.');
+      }
+      if(ha!==null&&isNaN(ha)) rec.errs.push('Hectáreas no es un número.');
+      rec.lat=lat;rec.lon=lon;rec.ha=ha;
+      if(ha===null) rec.warns.push('Sin superficie: si la parcela pasa de 4 ha necesitas un polígono.');
+    }
+    out.push(rec);
+  });
+  return out;
+}
+document.getElementById('go3').addEventListener('click',()=>{
+  const comm=document.getElementById('comm').value, cc=document.getElementById('country').value.trim().toUpperCase();
+  const recs=parseGeo(document.getElementById('geo').value), r=document.getElementById('r3');
+  recs.forEach(x=>{
+    if(x.type==='point'&&comm!=='cattle'&&x.ha!==null&&x.ha>4) x.errs.push('Más de 4 ha: la EUDR exige polígono con el perímetro, no un punto.');
+  });
+  if(cc&&!/^[A-Z]{2}$/.test(cc)) recs.forEach(x=>x.warns.push('País: usa el código ISO de 2 letras.'));
+  const ok=recs.filter(x=>!x.errs.length);
+  let h='<table><tr><th>Línea</th><th>Parcela</th><th>Tipo</th><th>Superficie</th><th>Resultado</th></tr>';
+  recs.forEach(x=>{
+    const st=x.errs.length?'<td class="e">'+x.errs.map(esc).join('<br>')+'</td>':(x.warns.length?'<td class="w">Válida, con avisos: '+x.warns.map(esc).join('<br>')+'</td>':'<td class="o">Válida</td>');
+    h+='<tr><td>'+x.line+'</td><td>'+esc(x.name)+'</td><td>'+(x.type==='polygon'?'Polígono ('+(x.ring?x.ring.length-1:0)+' vértices)':'Punto')+'</td><td>'+(x.ha!==null&&!isNaN(x.ha)?x.ha.toFixed(2)+' ha'+(x.type==='polygon'?' (calculada)':''):'—')+'</td>'+st+'</tr>';
+  });
+  h+='</table>';
+  h='<div class="box '+(ok.length===recs.length&&recs.length?'ok':'warn')+'"><strong>'+ok.length+' de '+recs.length+' parcelas válidas.</strong> '+(ok.length<recs.length?'Corrige las marcadas en rojo antes de enviar los datos.':'Puedes descargar el archivo.')+'</div>'+h;
+  r.innerHTML=h;
+  const feats=ok.map(x=>({type:'Feature',properties:{ProductionPlace:x.name,Area:x.ha!==null&&!isNaN(x.ha)?Math.round(x.ha*100)/100:null,ProducerCountry:cc||null},geometry:x.type==='polygon'?{type:'Polygon',coordinates:[x.ring]}:{type:'Point',coordinates:[x.lon,x.lat]}}));
+  lastGeo={fc:{type:'FeatureCollection',features:feats},recs};
+  document.getElementById('dl3').classList.toggle('hidden',!feats.length);
+  document.getElementById('dl3c').classList.toggle('hidden',!recs.length);
+});
+function download(name,content,type){const b=new Blob([content],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
+document.getElementById('dl3').addEventListener('click',()=>{if(lastGeo)download('parcelas_eudr.geojson',JSON.stringify(lastGeo.fc,null,1),'application/geo+json');});
+document.getElementById('dl3c').addEventListener('click',()=>{
+  if(!lastGeo)return;
+  const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+  const rows=[['linea','parcela','tipo','latitud','longitud','hectareas','estado','detalle'].join(';')];
+  lastGeo.recs.forEach(x=>rows.push([x.line,q(x.name),x.type==='polygon'?'poligono':'punto',x.type==='point'?x.lat:'',x.type==='point'?x.lon:'',x.ha!==null&&!isNaN(x.ha)?x.ha.toFixed(2).replace('.',','):'',x.errs.length?'ERROR':(x.warns.length?'AVISO':'OK'),q(x.errs.concat(x.warns).join(' | '))].join(';')));
+  download('control_parcelas_eudr.csv','﻿'+rows.join('\r\n'),'text/csv');
+});
+
+// Paso 4: mensaje al proveedor
+const MSG={
+es:(me,p)=>`Asunto: Datos necesarios por el Reglamento europeo de deforestación (EUDR) – ${p}
+
+Hola:
+
+Desde el 30/12/2026 se aplica en la Unión Europea el Reglamento (UE) 2023/1115 sobre productos libres de deforestación (EUDR). Para poder seguir comprándote ${p}, ${me} necesita que nos envíes, por cada lote o envío:
+
+1. Geolocalización de TODAS las parcelas donde se produjo: latitud y longitud con al menos 6 decimales. Si una parcela tiene más de 4 hectáreas, el polígono con el perímetro (archivo GeoJSON, KML o lista de coordenadas).
+2. Fecha o periodo de producción o cosecha.
+3. País de producción (y región).
+4. Cantidad (kg netos) y descripción del producto${p?'':''}; si es madera, nombre común y científico de la especie.
+5. Pruebas de que en esas parcelas no hubo deforestación después del 31/12/2020 (imágenes de satélite, certificación u otra documentación verificable).
+6. Pruebas de que se produjo cumpliendo la legislación de tu país: derechos de uso de la tierra, permisos ambientales, laborales y fiscales que correspondan.
+7. Nombre, dirección postal y correo electrónico de tu empresa y, si no eres el productor, de quien te lo suministró.
+
+Sin esta información no podremos introducir el producto en la UE. Si te resulta más cómodo, podemos enviarte una plantilla para rellenar.
+
+Gracias y un saludo,
+${me}`,
+en:(me,p)=>`Subject: Data required under the EU Deforestation Regulation (EUDR) – ${p}
+
+Hello,
+
+From 30 December 2026 the EU Deforestation Regulation (Regulation (EU) 2023/1115, EUDR) applies. To keep buying ${p} from you, ${me} needs the following for each lot or shipment:
+
+1. Geolocation of ALL plots of land where it was produced: latitude and longitude with at least 6 decimal digits. For plots larger than 4 hectares, a polygon with the perimeter (GeoJSON, KML or a list of coordinates).
+2. Date or time range of production or harvest.
+3. Country (and region) of production.
+4. Quantity (net kg) and product description; for wood, the common and full scientific name of the species.
+5. Evidence that those plots were not deforested after 31 December 2020 (satellite imagery, certification or other verifiable documents).
+6. Evidence that it was produced in line with the laws of the country of production: land-use rights, environmental, labour and tax permits as applicable.
+7. Name, postal address and email of your company and, if you are not the producer, of your own supplier.
+
+Without this information we cannot place the product on the EU market. We are happy to send you a template to fill in.
+
+Kind regards,
+${me}`,
+pt:(me,p)=>`Assunto: Dados exigidos pelo Regulamento europeu de desmatamento (EUDR) – ${p}
+
+Olá,
+
+A partir de 30/12/2026 aplica-se na União Europeia o Regulamento (UE) 2023/1115 sobre produtos livres de desmatamento (EUDR). Para continuar comprando ${p}, ${me} precisa que nos envie, para cada lote ou embarque:
+
+1. Geolocalização de TODAS as parcelas onde foi produzido: latitude e longitude com pelo menos 6 casas decimais. Para parcelas com mais de 4 hectares, o polígono com o perímetro (GeoJSON, KML ou lista de coordenadas).
+2. Data ou período de produção ou colheita.
+3. País (e região) de produção.
+4. Quantidade (kg líquidos) e descrição do produto; no caso de madeira, nome comum e científico da espécie.
+5. Provas de que essas parcelas não foram desmatadas depois de 31/12/2020 (imagens de satélite, certificação ou outra documentação verificável).
+6. Provas de que foi produzido conforme a legislação do país de produção: direitos de uso da terra e licenças ambientais, trabalhistas e fiscais aplicáveis.
+7. Nome, endereço postal e e-mail da sua empresa e, se não for o produtor, do seu fornecedor.
+
+Sem estas informações não poderemos colocar o produto no mercado da UE. Podemos enviar um modelo para preencher.
+
+Atenciosamente,
+${me}`};
+document.getElementById('go4').addEventListener('click',()=>{
+  const me=document.getElementById('m_me').value.trim()||'[tu empresa]', p=document.getElementById('m_prod').value.trim()||'[producto]';
+  const o=document.getElementById('r4'); o.textContent=MSG[document.getElementById('m_lang').value](me,p); o.classList.remove('hidden');
+  document.getElementById('cp4').classList.remove('hidden');
+});
+document.getElementById('cp4').addEventListener('click',async e=>{
+  try{await navigator.clipboard.writeText(document.getElementById('r4').textContent);e.target.textContent='¡Copiado!';}catch(_){e.target.textContent='Selecciónalo y cópialo a mano';}
+  setTimeout(()=>e.target.textContent='Copiar',1800);
+});
+</script>
+</body>
+</html>
